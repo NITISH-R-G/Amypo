@@ -74,11 +74,11 @@ The `assessment-engine` repository consists of 3 services:
 
 ## Recent Code Changes
 
+- docs: auto-generate repository documentation and diagrams [skip ci] (6ef16dd)
 - docs: auto-generate repository documentation and diagrams [skip ci] (0ad74c9)
 - docs: auto-generate repository documentation and diagrams [skip ci] (3e6aa88)
 - docs: auto-generate repository documentation and diagrams [skip ci] (73fb014)
 - docs: auto-generate repository documentation and diagrams [skip ci] (14d940c)
-- docs: auto-generate repository documentation and diagrams [skip ci] (92b67eb)
 
 ## Infrastructure
 
