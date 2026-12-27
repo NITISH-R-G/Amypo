@@ -1,6 +1,6 @@
 # AI Repository Analysis & Summary
 
-*Last updated: 2026-12-20*
+*Last updated: 2026-12-27*
 
 > **Note:** The AI documentation agent requires an OPENAI_API_KEY to generate deep insights. The following is a fallback summary.
 
@@ -13,11 +13,11 @@ The `assessment-engine` repository consists of 3 services:
 
 ## Recent Code Changes
 
+- docs: auto-generate repository documentation and diagrams [skip ci] (20603b1)
 - docs: auto-generate repository documentation and diagrams [skip ci] (2a496f6)
 - docs: auto-generate repository documentation and diagrams [skip ci] (9d959f8)
 - docs: auto-generate repository documentation and diagrams [skip ci] (4172ae1)
 - docs: auto-generate repository documentation and diagrams [skip ci] (6ef16dd)
-- docs: auto-generate repository documentation and diagrams [skip ci] (0ad74c9)
 
 ## Infrastructure
 
