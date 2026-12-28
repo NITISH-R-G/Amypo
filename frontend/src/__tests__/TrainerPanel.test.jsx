@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, waitFor, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import TrainerPanel from '../pages/TrainerPanel';
 import { BrowserRouter } from 'react-router-dom';
@@ -40,6 +40,29 @@ describe('TrainerPanel', () => {
     </BrowserRouter>
   );
 
+  it('renders correctly and fetches questions', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+
+    await waitFor(() => {
+      expect(global.fetch).toHaveBeenCalledWith('/api/questions');
+    });
+
+    // It should render initial state correctly
+    expect(screen.getByText('Trainer Dashboard')).toBeInTheDocument();
+  });
+
+  it('can create a new question', async () => {
+    const user = userEvent.setup();
+    renderComponent();
+
+    // Find add question button
+    const addQuestionBtn = await screen.findByRole('button', { name: /Add Question/i });
+    await user.click(addQuestionBtn);
+
+    expect(await screen.findByPlaceholderText('e.g. Build a Pricing Card')).toBeInTheDocument();
+  });
+
   it('renders trainer panel, fetches questions, and saves draft', async () => {
     const user = userEvent.setup();
     renderComponent();
@@ -47,7 +70,10 @@ describe('TrainerPanel', () => {
     await waitFor(() => {
       expect(global.fetch).toHaveBeenCalledWith('/api/questions');
     });
-    expect(await screen.findByText('Question 1')).toBeInTheDocument();
+
+    // Select the question from the list
+    const questionLink = await screen.findByText('Question 1');
+    await user.click(questionLink);
 
     const saveButton = await screen.findByRole('button', { name: /Save Draft/i });
     expect(saveButton).toBeInTheDocument();
